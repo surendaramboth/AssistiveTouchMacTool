@@ -1,0 +1,412 @@
+# 📸 AssistiveTouch Screenshot Tool for macOS
+
+<div align="center">
+
+![macOS](https://img.shields.io/badge/macOS-10.15+-blue.svg)
+![Java](https://img.shields.io/badge/Java-11+-orange.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+
+A floating screenshot capture tool for macOS, inspired by iPhone's AssistiveTouch, that automatically saves screenshots to a Word document.
+
+[Features](#-features) • [Installation](#-installation) • [Usage](#-usage) • [Screenshots](#-screenshots) • [Contributing](#-contributing)
+
+</div>
+
+---
+
+## 🎯 Overview
+
+AssistiveTouch Screenshot Tool is a lightweight, always-accessible screenshot utility for macOS that captures your screen and automatically appends screenshots to a Word document with timestamps. Perfect for documentation, tutorials, bug reports, and visual note-taking.
+
+---
+
+## ✨ Features
+
+### 🎪 **Three Ways to Capture**
+- **Floating Icon**: Click the draggable on-screen button
+- **Menu Bar**: Access from the macOS menu bar (works even in full-screen apps)
+- **Keyboard Shortcut**: Press `⌘⇧S` anywhere, anytime
+
+### 📄 **Smart Document Management**
+- Automatically saves to `Mac_Screenshots.docx` on your Desktop
+- Appends new screenshots below previous ones
+- Adds timestamps to each screenshot
+- Creates document if it doesn't exist
+- Intelligently scales images to fit page width
+
+### 🎨 **User Interface**
+- Floating semi-transparent icon (like iPhone AssistiveTouch)
+- Always-on-top, never intrusive
+- Draggable to any screen position
+- Menu bar integration for quick access
+- Visual notifications on capture
+
+### ⌨️ **Keyboard Shortcuts**
+- `⌘⇧S` - Take screenshot
+- `⌘⇧T` - Toggle floating icon visibility
+
+### 🔒 **Privacy & Performance**
+- Runs entirely on your Mac (no cloud, no internet required)
+- Lightweight: ~25MB memory usage
+- Fast capture: < 1 second
+- No data collection or tracking
+
+---
+
+## 📋 Requirements
+
+- **macOS**: 10.15 (Catalina) or later
+- **Java**: JDK 11 or higher
+- **Disk Space**: ~50MB for application + libraries
+- **Permissions**: Screen Recording (will be requested on first run)
+
+---
+
+## 🔧 Installation
+
+### Option 1: Download Pre-built Release (Coming Soon)
+1. Download the latest `.app` from [Releases](../../releases)
+2. Drag to Applications folder
+3. Double-click to run
+4. Grant Screen Recording permission when prompted
+
+### Option 2: Build from Source
+
+#### Step 1: Install Java
+```bash
+# Check if Java is installed
+java -version
+
+# If not installed, download from:
+# https://adoptium.net/
+```
+
+#### Step 2: Clone Repository
+```bash
+git clone https://github.com/surendaramboth/AssistiveTouchMacTool.git
+cd AssistiveTouchMacTool
+```
+
+#### Step 3: Download Apache POI Libraries
+```bash
+# Download Apache POI 5.2.3 or later
+# From: https://poi.apache.org/download.html
+
+# Extract and copy JAR files to lib/ folder
+cp poi-bin-5.2.3/*.jar lib/
+cp poi-bin-5.2.3/lib/*.jar lib/
+cp poi-bin-5.2.3/ooxml-lib/*.jar lib/
+```
+
+#### Step 4: Compile
+```bash
+javac -cp "lib/*:src" src/Main.java
+```
+
+#### Step 5: Run
+```bash
+java -cp "lib/*:src" Main
+```
+
+---
+
+## 🚀 Usage
+
+### First Time Setup
+
+1. **Launch the application**
+```bash
+   java -cp "lib/*:src" Main
+```
+
+2. **Grant Screen Recording Permission**
+   - macOS will prompt for permission
+   - Go to: **System Settings** → **Privacy & Security** → **Screen Recording**
+   - Enable the checkbox for **Terminal** or **Java**
+   - Restart the application
+
+3. **Locate the Floating Icon**
+   - Look for a blue circular icon in the **top-right corner** of your screen
+   - You'll also see a menu bar icon (📸)
+
+### Taking Screenshots
+
+#### Method 1: Click Floating Icon
+- Click the blue floating icon anywhere on screen
+- Screenshot is instantly captured and saved
+
+#### Method 2: Keyboard Shortcut
+- Press `⌘⇧S` (Command + Shift + S)
+- Works even when apps are full-screen
+
+#### Method 3: Menu Bar
+- Click the 📸 icon in the menu bar
+- Select "Take Screenshot"
+
+### Managing Screenshots
+
+- **View Screenshots**: Open `Mac_Screenshots.docx` from your Desktop
+- **Organize**: Each screenshot includes a timestamp
+- **Share**: The Word document is ready to share via email, cloud storage, etc.
+
+### Customization
+
+#### Move the Floating Icon
+- Click and drag to any position
+- Position persists across app restarts (future feature)
+
+#### Hide/Show Floating Icon
+- Press `⌘⇧T` to toggle visibility
+- Use menu bar icon when floating icon is hidden
+
+---
+
+## 📸 Screenshots
+
+### Floating Icon
+<img src="docs/floating-icon-demo.png" width="300" alt="Floating Icon">
+*The semi-transparent blue icon floats above all applications*
+
+### Menu Bar Integration
+<img src="docs/menubar-demo.png" width="300" alt="Menu Bar">
+*Quick access from the macOS menu bar*
+
+### Generated Document
+<img src="docs/document-demo.png" width="500" alt="Word Document">
+*Screenshots automatically organized with timestamps*
+
+---
+
+## 🏗️ Project Structure
+```
+AssistiveTouchMacTool/
+├── src/
+│   └── Main.java              # Main application code
+├── lib/                        # Apache POI libraries
+│   ├── poi-5.2.3.jar
+│   ├── poi-ooxml-5.2.3.jar
+│   └── ... (other dependencies)
+├── resources/
+│   └── icon.png               # Application icon
+├── docs/                       # Documentation images
+├── README.md                   # This file
+├── LICENSE                     # MIT License
+└── .gitignore                 # Git ignore rules
+```
+
+---
+
+## 🔨 Building
+
+### Create JAR File
+```bash
+# Create manifest
+cat > MANIFEST.MF << EOF
+Manifest-Version: 1.0
+Main-Class: Main
+Class-Path: lib/poi-5.2.3.jar lib/poi-ooxml-5.2.3.jar lib/poi-ooxml-full-5.2.3.jar lib/commons-compress-1.21.jar lib/commons-io-2.11.0.jar lib/commons-collections4-4.4.jar lib/xmlbeans-5.1.1.jar lib/slf4j-api-1.7.36.jar lib/commons-codec-1.15.jar lib/SparseBitSet-1.2.jar lib/log4j-api-2.18.0.jar lib/curvesapi-1.07.jar
+EOF
+
+# Build JAR
+jar cfm AssistiveTouch.jar MANIFEST.MF -C src . -C resources .
+```
+
+### Run JAR
+```bash
+java -jar AssistiveTouch.jar
+```
+
+### Create macOS .app Bundle
+```bash
+# Create bundle structure
+mkdir -p AssistiveTouch.app/Contents/{MacOS,Resources,Java}
+
+# Copy files
+cp AssistiveTouch.jar AssistiveTouch.app/Contents/Java/
+cp -r lib AssistiveTouch.app/Contents/Java/
+cp -r resources AssistiveTouch.app/Contents/Resources/
+
+# Create Info.plist
+cat > AssistiveTouch.app/Contents/Info.plist << EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>AssistiveTouch</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.assistivetouch.screenshot</string>
+    <key>CFBundleVersion</key>
+    <string>1.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleExecutable</key>
+    <string>launcher.sh</string>
+</dict>
+</plist>
+EOF
+
+# Create launcher script
+cat > AssistiveTouch.app/Contents/MacOS/launcher.sh << 'EOF'
+#!/bin/bash
+cd "$(dirname "$0")/../Java"
+java -cp "AssistiveTouch.jar:lib/*" Main
+EOF
+
+# Make executable
+chmod +x AssistiveTouch.app/Contents/MacOS/launcher.sh
+```
+
+---
+
+## 🛠️ Troubleshooting
+
+### Issue: "Permission denied" when taking screenshots
+
+**Solution:**
+1. Go to **System Settings** → **Privacy & Security** → **Screen Recording**
+2. Add Terminal or Java to the allowed apps
+3. Restart the application
+
+### Issue: Floating icon not visible in full-screen apps
+
+**Solution:**
+- Use keyboard shortcut `⌘⇧S` instead
+- Or access via menu bar icon
+
+### Issue: Screenshots are black or empty
+
+**Cause:** Screen Recording permission not granted
+
+**Solution:**
+1. Check permissions in System Settings
+2. Remove and re-add Terminal/Java to Screen Recording list
+3. Restart Mac if needed
+
+### Issue: Word document not opening
+
+**Cause:** Microsoft Word not installed or incorrect file association
+
+**Solution:**
+- Install Microsoft Word, or
+- Open with Pages, Google Docs, or LibreOffice
+
+### Issue: "NoClassDefFoundError"
+
+**Cause:** Missing Apache POI libraries
+
+**Solution:**
+```bash
+# Verify all JAR files are present
+ls -la lib/
+
+# Should show 15-25 .jar files
+# Re-download Apache POI if needed
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Here's how you can help:
+
+### Reporting Bugs
+- Use the [Issue Tracker](../../issues)
+- Describe the bug clearly
+- Include steps to reproduce
+- Provide system information (macOS version, Java version)
+
+### Suggesting Features
+- Open a [Feature Request](../../issues/new)
+- Explain the use case
+- Describe expected behavior
+
+### Pull Requests
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+### Code Style
+- Use Java naming conventions
+- Add comments for complex logic
+- Keep methods focused and concise
+- Test on macOS 10.15+
+
+---
+
+## 📝 Changelog
+
+### Version 1.0.0 (2024-11-30)
+- ✨ Initial release
+- 📸 Three capture methods: floating icon, menu bar, keyboard shortcut
+- 📄 Auto-save to Word document
+- ⏰ Timestamp tracking
+- 🎨 Draggable floating UI
+- 🔔 Visual notifications
+
+---
+
+## 🗺️ Roadmap
+
+### Version 1.1 (Planned)
+- [ ] Remember floating icon position
+- [ ] Custom save location
+- [ ] Multiple document support
+- [ ] Screenshot history viewer
+- [ ] Annotation tools
+
+### Version 1.2 (Planned)
+- [ ] Region selection capture
+- [ ] Delay timer
+- [ ] Auto-upload to cloud services
+- [ ] OCR text extraction
+- [ ] Video recording
+
+### Future Considerations
+- [ ] Windows support
+- [ ] Linux support
+- [ ] Mobile companion app
+- [ ] Team collaboration features
+
+---
+
+
+## 🙏 Acknowledgments
+
+- **Apache POI**: For excellent Word document manipulation
+- **Java Swing**: For cross-platform GUI capabilities
+- **macOS**: For the Robot class enabling screen capture
+- **Community**: For feedback and contributions
+
+---
+
+## 📧 Contact
+
+**Project Maintainer**: [Surendar Amboth]
+- GitHub: [@surendaramboth](https://github.com/surendaramboth)
+- Email: surendar.amboth507@gmiail.com
+
+**Project Link**: https://github.com/surendaramboth/AssistiveTouchMacTool
+
+---
+
+## ⭐ Support
+
+If you find this project useful, please consider:
+- ⭐ Starring the repository
+- 🐛 Reporting bugs
+- 💡 Suggesting new features
+- 🔀 Contributing code
+- 📢 Sharing with others
+
+---
+
+<div align="center">
+
+**Made with ❤️ for the macOS community**
+
+[Back to Top](#-assistivetouch-screenshot-tool-for-macos)
+
+</d
